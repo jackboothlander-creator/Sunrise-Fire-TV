@@ -10,7 +10,7 @@ public class MainActivity extends Activity {
  double minute(){Calendar c=Calendar.getInstance();return c.get(Calendar.HOUR_OF_DAY)*60+c.get(Calendar.MINUTE)+c.get(Calendar.SECOND)/60.0;}
  boolean eligible(){return !(str("days","Custom").equals("Weekdays")&&weekend())&&minute()>=start()-5&&minute()<=start()+duration()+5;}
  double progress(){return Math.max(0,Math.min(1,preview?(SystemClock.elapsedRealtime()-previewStart)/30000.0:manual?(SystemClock.elapsedRealtime()-previewStart)/(duration()*60000.0):(minute()-start())/duration()));}
- @Override public void onCreate(Bundle b){super.onCreate(b);p=getSharedPreferences("prefs",0);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);immersive();scene=new Scene();setContentView(scene);if(eligible())running=true;else if(str("outside","Home").equals("Settings"))showSettings();else h.postDelayed(()->{if(!settings&&!running)home();},5000);h.post(tick);}
+ @Override public void onCreate(Bundle b){super.onCreate(b);p=getSharedPreferences("prefs",0);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);immersive();scene=new Scene();setContentView(scene);if(eligible())running=true;else if(str("outside","Home").equals("Settings"))showSettings();else h.postDelayed(()->{if(!settings&&!running)home();},1000);h.post(tick);}
  void immersive(){getWindow().getDecorView().setSystemUiVisibility(5894);}
  void home(){stopAudio();running=false;Intent i=new Intent(Intent.ACTION_MAIN);i.addCategory(Intent.CATEGORY_HOME);i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivity(i);finish();}
  void stopAudio(){if(audio!=null){audio.release();audio=null;}}
