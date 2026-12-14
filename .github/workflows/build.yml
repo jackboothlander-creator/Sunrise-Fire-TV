@@ -1,7 +1,7 @@
 name: Build Sunrise APK
 on:
   push:
-    branches: [v2-beta]
+    branches: [v3-natural]
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,6 +20,8 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+      - run: python3 -m pip install Pillow==11.3.0
+      - run: python3 prepare_scenes.py
       - run: python3 generate_audio.py
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
@@ -30,6 +32,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk Sunrise.apk
-          gh release view v2.0 >/dev/null 2>&1 || gh release create v2.0 --prerelease --title "Sunrise 2.0 beta" --notes "Experimental V2 build; V1 remains available."
-          gh release upload v2.0 Sunrise.apk --clobber
+          cp app/build/outputs/apk/debug/app-debug.apk Sunrise-V3.apk
+          gh release view v3.0 >/dev/null 2>&1 || gh release create v3.0 --target "$GITHUB_SHA" --prerelease --title "Sunrise 3.0 Natural beta" --notes "Offline photographic-style scenes; separate installation; V2 remains available."
+          gh release upload v3.0 Sunrise-V3.apk --clobber
