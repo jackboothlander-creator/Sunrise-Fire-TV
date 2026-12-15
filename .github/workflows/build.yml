@@ -1,7 +1,7 @@
 name: Build Sunrise APK
 on:
   push:
-    branches: [v3-natural]
+    branches: [v4-ota]
   workflow_dispatch:
 permissions:
   contents: write
@@ -32,6 +32,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk Sunrise-V3.apk
-          gh release view v3.0 >/dev/null 2>&1 || gh release create v3.0 --target "$GITHUB_SHA" --prerelease --title "Sunrise 3.0 Natural beta" --notes "Offline photographic-style scenes; separate installation; V2 remains available."
-          gh release upload v3.0 Sunrise-V3.apk --clobber
+          cp app/build/outputs/apk/debug/app-debug.apk Sunrise-OTA.apk
+          gh release view v4.0-ota-beta >/dev/null 2>&1 || gh release create v4.0-ota-beta --target "$GITHUB_SHA" --prerelease --title "Sunrise 4.0 OTA beta" --notes "Offline scenes and cached natural dawn chorus updates; separate installation; V3 remains available."
+          gh release upload v4.0-ota-beta Sunrise-OTA.apk --clobber
