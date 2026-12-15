@@ -1,2 +1,2 @@
 plugins { id 'com.android.application' }
-android { namespace 'com.jack.sunrise'; compileSdk 35; defaultConfig { applicationId 'com.jack.sunrise.natural'; minSdk 23; targetSdk 28; versionCode 3; versionName '3.0-beta' } }
+android { namespace 'com.jack.sunrise'; compileSdk 35; defaultConfig { applicationId 'com.jack.sunrise.ota'; minSdk 23; targetSdk 28; versionCode 4; versionName '4.0-ota-beta' } }
