@@ -20,7 +20,10 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
-      - run: python3 -m pip install Pillow==11.3.0 numpy==2.2.6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --only-binary=:all: Pillow==11.3.0 numpy==2.2.6
       - run: python3 alpine.py
       - run: python3 prepare_scenes.py
       - run: python3 generate_audio.py
